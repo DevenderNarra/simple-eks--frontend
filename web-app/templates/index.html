@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ToDo App</title>
+</head>
+<body>
+    <h1>My ToDo List</h1>
+    <a href="{{ url_for('add') }}">Add New Todo</a>
+    <ul>
+    {% for todo in todos %}
+        <li>{{ todo.title }} <a href="{{ url_for('delete', id=todo.id) }}">Delete</a></li>
+    {% endfor %}
+    </ul>
+</body>
+</html>
